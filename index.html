@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Таблиц тест - CRM</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <div class="app-container">
+      <aside class="sidebar">
+        <div class="account-info">
+          <div class="account-avatar">
+            <i class="fas fa-user-circle"></i>
+          </div>
+          <div class="account-details">
+            <h3 class="account-name">Иванов А.С.</h3>
+            <p class="account-role">Менеджер проверок</p>
+            <p class="account-department">Отдел контроля</p>
+          </div>
+          <div class="account-stats">
+            <div class="stat-item">
+              <span class="stat-value">12</span>
+              <span class="stat-label">В работе</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value">48</span>
+              <span class="stat-label">Всего</span>
+            </div>
+          </div>
+        </div>
+
+        <nav class="sidebar-nav">
+          <ul>
+            <li class="active">
+              <a href="#">
+                <i class="fas fa-list-check"></i>
+                <span>Плановая проверка</span>
+                <span class="nav-badge">48</span>
+              </a>
+            </li>
+            <li>
+              <a href="#">
+                <i class="fas fa-clock-rotate-left"></i>
+                <span>История проверок</span>
+              </a>
+            </li>
+            <li>
+              <a href="#">
+                <i class="fas fa-chart-line"></i>
+                <span>Отчеты</span>
+              </a>
+            </li>
+            <li>
+              <a href="#">
+                <i class="fas fa-gear"></i>
+                <span>Настройки</span>
+              </a>
+            </li>
+            <li>
+              <a href="#">
+                <i class="fas fa-question-circle"></i>
+                <span>Помощь</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+
+        <div class="sidebar-footer">
+          <button class="logout-btn">
+            <i class="fas fa-sign-out-alt"></i>
+            Выйти из системы
+          </button>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="main-header">
+          <div class="header-title">
+            <h1>Плановая проверка</h1>
+            <p class="subtitle">Таблица заявок на проверку</p>
+          </div>
+
+          <div class="header-actions">
+            <div class="search-box">
+              <i class="fas fa-search"></i>
+              <input
+                type="text"
+                placeholder="Поиск по организации или ИНН"
+                id="global-search"
+              />
+            </div>
+
+            <div class="notifications">
+              <button class="icon-btn" id="notifications-btn">
+                <i class="fas fa-bell"></i>
+                <span class="notification-badge">3</span>
+              </button>
+            </div>
+
+            <div class="quick-actions">
+              <button class="btn btn-primary" id="new-request-btn">
+                <i class="fas fa-plus"></i> Новая заявка
+              </button>
+            </div>
+          </div>
+        </header>
+
+        <div class="tools-panel">
+          <div class="filters">
+            <div class="filter-group">
+              <label for="direction-filter">Направление:</label>
+              <select id="direction-filter" class="filter-select">
+                <option value="all">Все направления</option>
+                <option value="ЦСО">ЦСО</option>
+                <option value="ССП">ССП</option>
+                <option value="ИГС">ИГС</option>
+              </select>
+            </div>
+
+            <div class="filter-group">
+              <label for="status-filter">Статус:</label>
+              <select id="status-filter" class="filter-select">
+                <option value="all">Все статусы</option>
+                <option value="sent">Направлено на проверку</option>
+                <option value="returned">Возврат на обработку</option>
+                <option value="in-work">В работе</option>
+                <option value="with-remarks">С замечаниями</option>
+              </select>
+            </div>
+
+            <div class="filter-group">
+              <label for="date-filter">Дата с:</label>
+              <input type="date" id="date-filter" class="date-input" />
+            </div>
+          </div>
+
+          <div class="export-tools">
+            <button class="export-btn" id="export-excel">
+              <i class="fas fa-file-excel"></i> Excel
+            </button>
+            <button class="export-btn" id="export-pdf">
+              <i class="fas fa-file-pdf"></i> PDF
+            </button>
+            <button class="export-btn" id="show-closed">
+              <i class="fas fa-eye"></i> Закрытые
+            </button>
+            <button class="export-btn" id="refresh-data">
+              <i class="fas fa-sync-alt"></i> Обновить
+            </button>
+          </div>
+        </div>
+
+        <div class="table-container">
+          <div class="table-wrapper" id="table-wrapper">
+            <table class="crm-table" id="crm-table">
+              <thead>
+                <tr>
+                  <th class="sortable" data-sort="number">№</th>
+                  <th class="sortable" data-sort="direction">Направление</th>
+                  <th>Запросы ввода</th>
+                  <th>Счетов</th>
+                  <th>Счета выбытия</th>
+                  <th>Счета остатков</th>
+                  <th class="sortable" data-sort="organization">Отправитель</th>
+                  <th>ИНН</th>
+                  <th>КБП</th>
+                  <th>Код ОКПО</th>
+                  <th>Код ОКФ</th>
+                  <th class="sortable" data-sort="vst">ВСТ оплачено</th>
+                  <th>Тип документов</th>
+                  <th class="sortable" data-sort="status">Контроль</th>
+                  <th>Замечания</th>
+                  <th>Срок действия замечаний</th>
+                  <th class="sortable" data-sort="date">Дата регистрации</th>
+                </tr>
+              </thead>
+              <tbody id="table-body">
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="table-footer">
+          <div class="pagination-info">
+            <span id="pagination-info">Показано 1-20 из 48 записей</span>
+          </div>
+
+          <div class="pagination-controls">
+            <button class="pagination-btn" id="first-page" disabled>
+              <i class="fas fa-angle-double-left"></i>
+            </button>
+            <button class="pagination-btn" id="prev-page" disabled>
+              <i class="fas fa-chevron-left"></i>
+            </button>
+
+            <div class="page-numbers" id="page-numbers">
+              <button class="page-number active">1</button>
+              <button class="page-number">2</button>
+              <button class="page-number">3</button>
+            </div>
+
+            <button class="pagination-btn" id="next-page">
+              <i class="fas fa-chevron-right"></i>
+            </button>
+            <button class="pagination-btn" id="last-page">
+              <i class="fas fa-angle-double-right"></i>
+            </button>
+
+            <select class="rows-per-page" id="rows-per-page">
+              <option value="10">10 строк</option>
+              <option value="20" selected>20 строк</option>
+              <option value="50">50 строк</option>
+              <option value="100">100 строк</option>
+            </select>
+          </div>
+
+          <div class="table-actions">
+            <button class="action-btn" id="save-request">
+              <i class="fas fa-save"></i> Сохранить
+            </button>
+            <button class="action-btn" id="print-table">
+              <i class="fas fa-print"></i> Печать
+            </button>
+          </div>
+        </div>
+
+        <div class="stats-panel">
+          <div class="stat-card">
+            <div class="stat-icon bg-blue">
+              <i class="fas fa-paper-plane"></i>
+            </div>
+            <div class="stat-content">
+              <h4>На проверке</h4>
+              <p class="stat-value">8</p>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon bg-orange">
+              <i class="fas fa-clock"></i>
+            </div>
+            <div class="stat-content">
+              <h4>В работе</h4>
+              <p class="stat-value">12</p>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon bg-red">
+              <i class="fas fa-exclamation-circle"></i>
+            </div>
+            <div class="stat-content">
+              <h4>С замечаниями</h4>
+              <p class="stat-value">5</p>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon bg-green">
+              <i class="fas fa-check-circle"></i>
+            </div>
+            <div class="stat-content">
+              <h4>Завершено</h4>
+              <p class="stat-value">23</p>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script defer src="/script.js"></script>
+  </body>
+</html>
